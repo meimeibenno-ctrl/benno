@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>橘子與小兔 | 溫暖治癒的陪伴空間</title>
+    
+    <!-- 引入外部資源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Tailwind 客製化配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-pink': '#FCE4EC',
+                        'soft-khaki': '#F7F3E9',
+                        'deep-pink': '#F8BBD0',
+                        'accent-pink': '#F06292',
+                        'warm-brown': '#8D6E63',
+                    },
+                    borderRadius: {
+                        '4xl': '40px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', 'Noto Sans TC', sans-serif;
+            background-color: #F7F3E9;
+            color: #8D6E63;
+            scroll-behavior: smooth;
+        }
+        
+        /* 極致圓潤風格設定 */
+        .rounded-super { border-radius: 40px; }
+        
+        /* 客製化捲軸 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F7F3E9; }
+        ::-webkit-scrollbar-thumb { background: #F8BBD0; border-radius: 10px; }
+
+        /* 滑鼠懸停縮放效果 */
+        .hover-scale { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .hover-scale:hover { transform: scale(1.05); }
+        
+        /* 漂浮動畫 */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 初始隱藏以便執行進入動畫 */
+        .reveal { opacity: 0; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 導航欄 -->
+    <nav class="fixed top-5 left-0 right-0 z-50 px-4 md:px-10">
+        <div class="max-w-6xl mx-auto bg-white/70 backdrop-blur-md border border-white/50 py-3 px-8 rounded-full shadow-lg flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-accent-pink rounded-full flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                <span class="font-bold text-xl tracking-tight hidden sm:block text-gray-800">橘子與小兔</span>
+            </div>
+            <div class="flex gap-4 md:gap-8 font-bold text-sm md:text-base">
+                <a href="#story" class="hover:text-accent-pink transition">故事館</a>
+                <a href="#shop" class="hover:text-accent-pink transition">商鋪</a>
+                <a href="#custom" class="hover:text-accent-pink transition">客製化</a>
+                <a href="#clinic" class="hover:text-accent-pink transition text-nowrap">醫院</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄區 Hero Section -->
+    <section class="min-h-screen pt-32 pb-20 px-6 flex flex-col justify-center items-center text-center">
+        <div class="animate__animated animate__fadeIn">
+            <div class="relative inline-block mb-6">
+                <div class="absolute -z-10 w-64 h-64 bg-pink-200/50 rounded-full blur-3xl opacity-70 -top-10 -left-10"></div>
+                <h1 class="text-5xl md:text-7xl font-bold text-gray-800 leading-tight">這一次，橘子<br><span class="text-accent-pink">有了重量</span></h1>
+            </div>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10 opacity-80 leading-relaxed">
+                一段關於「被看見」與「重新出發」的治癒旅程。<br>
+                在繁忙的世界裡，讓我們成為妳手心裡最柔軟的安慰。
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#shop" class="bg-accent-pink text-white px-10 py-4 rounded-super font-bold text-lg hover-scale shadow-xl shadow-pink-200">
+                    帶橘子回家 <i class="fa-solid fa-heart ml-2"></i>
+                </a>
+                <a href="#story" class="bg-white text-accent-pink px-10 py-4 rounded-super font-bold text-lg hover-scale border-2 border-pink-100">
+                    閱讀相遇故事
+                </a>
+            </div>
+        </div>
+        <div class="mt-16 floating">
+            <div class="w-48 h-48 md:w-64 md:h-64 bg-white p-4 rounded-super shadow-2xl border-8 border-white overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1559440662-30b85a47f652?auto=format&fit=crop&q=80&w=600" alt="[橘子本熊照片]" class="w-full h-full object-cover rounded-3xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- 故事區 Story Section -->
+    <section id="story" class="reveal py-24 px-6 bg-white overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-primary-pink text-accent-pink rounded-full text-sm font-bold mb-4">BRAND STORY</span>
+                <h2 class="text-4xl font-bold text-gray-800">意外相遇：橘子的重生之路</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 space-y-8">
+                    <div class="bg-soft-khaki p-8 rounded-super relative">
+                        <i class="fa-solid fa-quote-left absolute top-4 left-4 text-pink-200 text-4xl"></i>
+                        <p class="text-lg leading-loose italic relative z-10">
+                            「橘子離開了原來的夥伴，孤身一熊在垃圾堆裡等待下一位夥伴的出現。就在這時，有人帶回他，將他洗得乾乾淨淨...」
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-lg">那是第一次見面，卻有一種認識已久的熟悉感。從此，橘子成為了最信任的朋友，陪著妳去沒去過的地方、面對繁忙的日常。</p>
+                        <div class="flex items-center gap-4 p-6 bg-pink-50 rounded-3xl border-2 border-pink-100">
+                            <div class="text-4xl text-accent-pink"><i class="fa-solid fa-rabbit"></i></div>
+                            <p class="text-sm font-bold text-gray-600 text-left">為了不讓橘子在主人忙碌時寂寞，小兔子夥伴成了他形影不離的好朋友。</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <div class="relative">
+                        <div class="absolute -bottom-6 -right-6 w-full h-full bg-soft-khaki rounded-super -z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?auto=format&fit=crop&q=80&w=800" alt="[溫暖陪伴照片]" class="rounded-super shadow-xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 產品區 Shop Section -->
+    <section id="shop" class="reveal py-24 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">橘子商鋪</h2>
+                <p class="opacity-70 text-gray-600">每一隻橘子，都帶著溫暖的重量來到妳身邊</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 產品項目 1 -->
+                <div class="bg-white p-6 rounded-super shadow-sm hover-scale group">
+                    <div class="aspect-square bg-soft-khaki rounded-3xl mb-6 overflow-hidden relative">
+                        <div class="absolute top-4 left-4 bg-accent-pink text-white text-xs px-3 py-1 rounded-full font-bold z-10">經典推薦</div>
+                        <img src="https://images.unsplash.com/photo-1556012018-50c5c0da73bf?auto=format&fit=crop&q=80&w=400" alt="[原創橘子]" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800">原創橘子 (附小兔)</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-[10px] bg-pink-100 px-2 py-1 rounded-full font-bold text-accent-pink">可錄音</span>
+                        <span class="text-[10px] bg-pink-100 px-2 py-1 rounded-full font-bold text-accent-pink">足底客製化</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-accent-pink">$990</span>
+                        <button class="bg-primary-pink text-accent-pink p-3 rounded-2xl hover:bg-accent-pink hover:text-white transition shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 產品項目 2 -->
+                <div class="bg-white p-6 rounded-super shadow-sm hover-scale group">
+                    <div class="aspect-square bg-soft-khaki rounded-3xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534073828943-f801091bb18c?auto=format&fit=crop&q=80&w=400" alt="[擁抱款橘子]" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800">擁抱款大型橘子</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-[10px] bg-pink-100 px-2 py-1 rounded-full font-bold text-accent-pink">極致柔軟</span>
+                        <span class="text-[10px] bg-pink-100 px-2 py-1 rounded-full font-bold text-accent-pink">安心重量感</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-accent-pink">$1,580</span>
+                        <button class="bg-primary-pink text-accent-pink p-3 rounded-2xl hover:bg-accent-pink hover:text-white transition shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 產品項目 3 -->
+                <div class="bg-white p-6 rounded-super shadow-sm hover-scale group">
+                    <div class="aspect-square bg-soft-khaki rounded-3xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1543326159-29115d962758?auto=format&fit=crop&q=80&w=400" alt="[睡衣橘子]" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-800">睡衣派對橘子</h3>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-[10px] bg-pink-100 px-2 py-1 rounded-full font-bold text-accent-pink">可拆洗睡衣</span>
+                        <span class="text-[10px] bg-pink-100 px-2 py-1 rounded-full font-bold text-accent-pink">附贈迷你睡帽</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-accent-pink">$1,200</span>
+                        <button class="bg-primary-pink text-accent-pink p-3 rounded-2xl hover:bg-accent-pink hover:text-white transition shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服務與診所區 -->
+    <section id="custom" class="reveal py-24 px-6 bg-pink-50/50">
+        <div class="max-w-4xl mx-auto">
+            <div id="clinic" class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 text-gray-800">專屬貼心服務</h2>
+                <p class="opacity-70 text-gray-600">不僅是販售，我們更在乎長久的陪伴</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 text-center">
+                <div class="bg-white p-10 rounded-super shadow-xl hover-scale">
+                    <div class="w-20 h-20 bg-primary-pink rounded-full flex items-center justify-center text-accent-pink text-3xl mx-auto mb-6">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-800">橘子醫院 (修補服務)</h4>
+                    <p class="opacity-80 leading-relaxed text-sm text-gray-600">
+                        隨著時間的流逝，橘子受傷了？送回醫院，我們為他補棉、更換配件，讓溫暖延續。
+                    </p>
+                </div>
+                
+                <div class="bg-white p-10 rounded-super shadow-xl hover-scale">
+                    <div class="w-20 h-20 bg-primary-pink rounded-full flex items-center justify-center text-accent-pink text-3xl mx-auto mb-6">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <h4 class="text-2xl font-bold mb-4 text-gray-800">出生證明服務</h4>
+                    <p class="opacity-80 leading-relaxed text-sm text-gray-600">
+                        每一隻橘子都有專屬名字與生日。我們提供精美出生證明，紀錄這份重量誕生的時刻。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="bg-warm-brown text-white py-16 px-6 rounded-t-[60px] md:rounded-t-[100px]">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="mb-10 animate__animated animate__pulse animate__infinite">
+                <i class="fa-solid fa-heart text-5xl"></i>
+            </div>
+            <h3 class="text-3xl font-bold mb-6">讓橘子的重量，溫暖妳的日常。</h3>
+            <p class="max-w-2xl mx-auto opacity-70 mb-12 leading-loose">
+                這份治癒感不只是來自於柔軟的絨毛，更是來自於那份莫名的激動與熟悉。感謝妳看到他，帶他一起回家。
+            </p>
+            
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="#" class="text-2xl hover:text-primary-pink transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-2xl hover:text-primary-pink transition"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="text-2xl hover:text-primary-pink transition"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+            
+            <div class="pt-8 border-t border-white/10 opacity-40 text-xs">
+                © 2026 橘子與小兔 Orange Bear & Rabbit. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 動畫腳本 -->
+    <script>
+        // 頁面滾動觀測器：當區塊進入視圖時執行動畫
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('reveal');
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                    observer.unobserve(entry.target); // 動畫執行一次即可
+                }
+            });
+        }, { 
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
